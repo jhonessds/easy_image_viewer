@@ -1,10 +1,39 @@
 import 'package:easy_image_viewer/easy_image_viewer.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/test_helper.dart';
 
 void main() {
+  testWidgets('opens with material_ui Portuguese localizations',
+      (WidgetTester tester) async {
+    late ImageProvider imageProvider;
+    await tester.runAsync(() async {
+      imageProvider = await createColorImageProvider(Colors.red);
+    });
+
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('pt', 'BR'),
+      supportedLocales: const [Locale('pt', 'BR')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      home: Builder(builder: (context) {
+        return TextButton(
+          onPressed: () => showImageViewer(context, imageProvider),
+          child: const Text('Open'),
+        );
+      }),
+    ));
+
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(Dialog), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byIcon(Icons.close));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
   group('showImageViewer', () {
     testWidgets(
         'should have a PageView of images and invoke dismissal callback',

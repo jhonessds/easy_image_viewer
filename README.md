@@ -19,7 +19,7 @@ An easy way to display images in a full-screen dialog, including pinch & zoom.
 
 ## Requirements
 
-EasyImageViewer requires Flutter 3.7.0 and Dart 2.19.0 or higher.
+This fork requires Flutter 3.50.0 and Dart 3.12.0 or higher. Apps must use `package:material_ui/material_ui.dart` for their Material widgets and localizations.
 
 ## Usage
 
